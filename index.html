@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Crystal Kingdom | Ultimate Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="logo">✦ THE LOST CRYSTAL KINGDOM</div>
+    <div class="tagline">ULTIMATE FANTASY ADVENTURE</div>
+  </div>
+  <div class="top-right">50 LEVELS · 8 WORLDS</div>
+</header>
+
+<main>
+  <!-- CHARACTER SELECT -->
+  <section id="selectScreen" class="screen active">
+    <div class="intro">
+      <p class="eyebrow">YOUR LEGEND BEGINS</p>
+      <h1>Choose Your Hero</h1>
+      <p>Select your warrior and enter the lost kingdom.</p>
+    </div>
+
+    <div id="characterGrid" class="character-grid"></div>
+    <p id="selectedInfo" class="selected-info">Choose your hero to continue.</p>
+    <button id="chooseButton" class="gold-btn" disabled>CONTINUE TO ADVENTURE →</button>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="instructionScreen" class="screen">
+    <p class="eyebrow">MISSION BRIEFING</p>
+    <h1 id="instructionTitle">LEVEL 1</h1>
+    <div class="briefing">
+      <div class="briefing-world" id="worldName">ENCHANTED FOREST</div>
+      <h2 id="missionTitle">The Lost Fairy</h2>
+      <p id="missionText">Rescue the fairy and reach the portal.</p>
+      <div class="mission-objective">
+        <span>YOUR OBJECTIVE</span>
+        <strong id="objectiveText">Defeat enemies and reach the exit.</strong>
+      </div>
+      <div class="control-grid">
+        <div><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd><span>Move</span></div>
+        <div><kbd>SPACE</kbd><span>Jump / Double jump</span></div>
+        <div><kbd>J</kbd><span>Sword attack</span></div>
+        <div><kbd>K</kbd><span>Magic attack</span></div>
+        <div><kbd>SHIFT</kbd><span>Dodge</span></div>
+        <div><kbd>L</kbd><span>Shield</span></div>
+        <div><kbd>ESC</kbd><span>Pause</span></div>
+      </div>
+      <p class="danger-note">Warning: Enemies and traps can cost you a life. You have 5 lives.</p>
+    </div>
+    <button id="startButton" class="gold-btn">ENTER THE WORLD ⚔</button>
+    <button id="backButton" class="dark-btn">BACK</button>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="screen game-screen">
+    <div class="hud">
+      <div class="hud-item"><small>LEVEL</small><strong id="levelValue">1</strong></div>
+      <div class="hud-item"><small>SCORE</small><strong id="scoreValue">0</strong></div>
+      <div class="hud-item"><small>LIVES</small><strong id="livesValue">♥ ♥ ♥ ♥ ♥</strong></div>
+      <div class="hud-item health-item">
+        <small>PLAYER HEALTH</small>
+        <div class="bar"><div id="healthBar" class="bar-fill player-fill"></div></div>
+      </div>
+      <div class="hud-item"><small>MISSION</small><strong id="progressValue">0 / 3</strong></div>
+    </div>
+
+    <div id="bossHud" class="boss-hud">
+      <div class="boss-label"><span id="bossName">KING DRAGON</span><span id="bossHealthText">100%</span></div>
+      <div class="bar boss-bar"><div id="bossHealthBar" class="bar-fill boss-fill"></div></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="1100" height="600"></canvas>
+    </div>
+
+    <div class="game-bottom">
+      <div class="ability-status">
+        <span id="magicStatus">✦ Magic ready</span>
+        <span id="shieldStatus">◇ Shield ready</span>
+        <span id="dodgeStatus">➤ Dodge ready</span>
+      </div>
+      <div>
+        <button id="pauseButton" class="dark-btn">PAUSE</button>
+        <button id="exitButton" class="dark-btn">EXIT</button>
+      </div>
+    </div>
+    <p class="mobile-help">Keyboard: A/D move · Space jump · J sword · K magic · Shift dodge · L shield</p>
+  </section>
+</main>
+
+<!-- RESULT / PAUSE -->
+<div id="messageOverlay" class="overlay">
+  <div class="result-panel">
+    <p class="eyebrow" id="resultEyebrow">ADVENTURE REPORT</p>
+    <h2 id="messageTitle">MISSION COMPLETE</h2>
+    <p id="messageText"></p>
+    <button id="restartButton" class="gold-btn">CONTINUE</button>
+    <button id="menuButton" class="dark-btn">CHARACTER MENU</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
